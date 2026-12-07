@@ -103,10 +103,10 @@ final class PanelViewController: NSViewController {
             : Theme.secondaryText.withAlphaComponent(0.45)
     }
 
-    func updateLaunchAtLogin(enabled: Bool, available: Bool) {
+    func updateLaunchAtLogin(isOn: Bool, available: Bool) {
         _ = view
 
-        launchAtLoginButton.state = enabled ? .on : .off
+        launchAtLoginButton.state = isOn ? .on : .off
         launchAtLoginButton.isEnabled = available
         styleLaunchAtLoginTitle(available: available)
 

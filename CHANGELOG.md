@@ -3,6 +3,16 @@
 Notable changes to The Brightening. Versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Dates are ISO 8601.
 
+## [Unreleased]
+
+### Changed
+
+- CI checks every property list with `plutil`, and Dependabot watches the
+  workflow actions.
+- The writing checks run the shared house standards from `house-standards/`,
+  the copy every app in the portfolio carries, with The Brightening's settings
+  in `standards.config.json`. `Scripts/standards_gate.py` still runs them.
+
 ## [1.0.0] - 2026-10-14
 
 The first public release.

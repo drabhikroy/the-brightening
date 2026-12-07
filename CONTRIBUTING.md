@@ -62,7 +62,9 @@ and `Scripts/standards_gate.py` checks them.
 
 - No em or en dashes. Use a comma, a period, or a rewrite.
 - No contractions. Write the words out.
-- None of the words on the short banned list in `Scripts/standards_gate.py`.
+- None of the blocked words in `house-standards/lexicon.json`. That folder is the
+  shared copy every app carries, so change the rules in the house-standards
+  repository rather than here.
 - American spelling.
 - Comments explain why the code is the way it is, not what each line does.
 

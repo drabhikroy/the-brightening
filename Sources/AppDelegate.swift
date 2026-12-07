@@ -68,7 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         panel.onBoostChange = { [weak self] on in self?.setBoost(on) }
         panel.onLevelChange = { [weak self] value in self?.setLevel(value) }
-        panel.onLaunchAtLoginChange = { [weak self] enabled in self?.setLaunchAtLogin(enabled) }
+        panel.onLaunchAtLoginChange = { [weak self] isOn in self?.setLaunchAtLogin(isOn) }
         panel.onAbout = { [weak self] in self?.showAbout() }
         panel.onQuit = { [weak self] in self?.quit() }
 
@@ -311,7 +311,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func setLaunchAtLogin(_ enabled: Bool) {
+    private func setLaunchAtLogin(_ isOn: Bool) {
         guard isInstalledInApplications else {
             refreshPanel()
             showAlert(
@@ -325,7 +325,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let service = SMAppService.mainApp
 
         do {
-            if enabled {
+            if isOn {
                 if service.status == .notRegistered || service.status == .notFound {
                     try service.register()
                 }
@@ -341,7 +341,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         } catch {
             showAlert(
-                title: enabled ? "Could Not Turn On Launch at Login" : "Could Not Turn Off Launch at Login",
+                title: isOn ? "Could Not Turn On Launch at Login" : "Could Not Turn Off Launch at Login",
                 message: error.localizedDescription,
                 style: .warning
             )
@@ -367,7 +367,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func refreshPanel() {
         panel.update(boostOn: boostOn, level: level)
-        panel.updateLaunchAtLogin(enabled: launchAtLoginEnabled, available: isInstalledInApplications)
+        panel.updateLaunchAtLogin(isOn: launchAtLoginEnabled, available: isInstalledInApplications)
     }
 
     @objc private func statusItemClicked() {

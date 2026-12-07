@@ -37,6 +37,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check property lists
+        run: plutil -lint TheBrightening.entitlements
+
       # The same compiler call build.sh makes, without signing or the icon.
       # A change that fails to compile, or adds a warning, fails here rather
       # than on release day.
